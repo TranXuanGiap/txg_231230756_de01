@@ -1,0 +1,95 @@
+﻿@model IEnumerable<txg_231230756_de01.Models.TxgComputer>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TxgComName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TxgComPrice)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TxgComImage)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TxgComSatus)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TxgComName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TxgComPrice)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TxgComImage)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TxgComSatus)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.TxgComId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.TxgComId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.TxgComId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+<h2>Danh sach may tinh</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ten may tinh</th>
+            <th>Gia</th>
+            <th>Hinh anh</th>
+            <th>Tinh trang</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var computer in Model)
+        {
+            <tr>
+                <td>@computer.TxgComName</td>
+                <td>@computer.TxgComPrice</td>
+                <td>
+                    <img src="@computer.TxgComImage" alt="@computer.TxgComName" width="100" />
+                </td>
+                <td>
+    @if (computer.TxgComSatus == true)
+    {
+        
+                            <span>Con hang</span>
+
+        }else
+        {
+
+                            <span>het hang</span>
+        }
+        </td>
+                <td>
+                    <a href="/TxgComptuters/Edit/@computer.TxgComId">Sua</a> |
+                    <a href="/TxgComptuters/Details/@computer.TxgComId">Chi tiet</a> |
+                    <a href="/TxgComptuters/Delete/@computer.TxgComId">Sua</a>
+
+                </td>
+            </tr>
+        }
+	</tbody>
+</table>
+<a href="/TxgComputers/Create">Them moi</a>

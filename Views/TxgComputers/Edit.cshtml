@@ -1,0 +1,49 @@
+﻿@model txg_231230756_de01.Models.TxgComputer
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>TxgComputer</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="TxgComId" />
+            <div class="form-group">
+                <label asp-for="TxgComName" class="control-label"></label>
+                <input asp-for="TxgComName" class="form-control" />
+                <span asp-validation-for="TxgComName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TxgComPrice" class="control-label"></label>
+                <input asp-for="TxgComPrice" class="form-control" />
+                <span asp-validation-for="TxgComPrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TxgComImage" class="control-label"></label>
+                <input asp-for="TxgComImage" class="form-control" />
+                <span asp-validation-for="TxgComImage" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="TxgComSatus" /> @Html.DisplayNameFor(model => model.TxgComSatus)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
